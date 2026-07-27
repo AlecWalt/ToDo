@@ -3,9 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Evry — Task Management, Powered by AI</title>
-<meta name="description" content="Evry is the AI-powered task manager that plans your day, prioritizes what matters, and turns your goals into to-do lists — automatically.">
+<title>Evry — AI Task Manager for ADHD, OCD & Everyone</title>
+<meta name="description" content="Evry is the AI-powered task manager built for how your brain actually works. ADHD-friendly, OCD-friendly, and designed to turn overwhelming to-do lists into calm, clear plans.">
 <link rel="icon" type="image/png" href="assets/logo-with-bg.png">
+<!-- Open Graph / Social -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://evryapp.com">
+<meta property="og:title" content="Evry — AI Task Manager for ADHD, OCD & Everyone">
+<meta property="og:description" content="Turn the chaos in your head into clear, prioritized tasks. Built for ADHD, OCD, and every kind of mind.">
+<meta property="og:image" content="assets/logo-with-bg.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Evry — AI Task Manager">
+<meta name="twitter:description" content="Turn the chaos in your head into clear, prioritized tasks. Built for ADHD, OCD, and every kind of mind.">
+<meta name="twitter:image" content="assets/logo-with-bg.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
@@ -14,11 +26,7 @@
 
 <!-- ============ NAV ============ -->
 <header class="site-header" id="siteHeader">
-  <div class="container nav-inner">
-    <a href="#top" class="brand">
-      <img src="assets/textlogo.png" alt="Evry" class="brand-textlogo">
-    </a>
-
+  <div class="nav-bar">
     <nav class="nav-links" id="navLinks">
       <a href="#features">Features</a>
       <a href="#ai">AI Tools</a>
@@ -26,14 +34,19 @@
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
     </nav>
-
     <div class="nav-actions">
-      <a href="#get-started" class="btn btn-primary btn-sm hide-mobile">Get Started Free</a>
+      <a href="login.html" class="nav-account hide-mobile">My Account</a>
       <button class="hamburger" id="hamburger" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
     </div>
   </div>
+  <!-- Spacer that collapses on scroll, creating height for the floating logo -->
+  <div class="nav-logo-spacer" aria-hidden="true"></div>
+  <!-- Single logo element that translates between below-nav and inline-nav positions -->
+  <a href="#top" class="brand nav-logo" id="navLogo">
+    <img src="assets/textlogo.png" alt="Evry" class="brand-textlogo">
+  </a>
   <div class="mobile-menu" id="mobileMenu">
     <a href="#features">Features</a>
     <a href="#ai">AI Tools</a>
@@ -50,28 +63,29 @@
   <div class="container hero-inner">
     <div class="hero-copy reveal">
       <h1><span class="word-rotate" id="heroWordRotate">Organize</span> <span class="text-accent"><span class="text-evry">Evry</span>thing<svg class="squiggle" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0,6 Q10,0 20,6 T40,6 T60,6 T80,6 T100,6 T120,6 T140,6 T160,6 T180,6 T200,6"/></svg></span></h1>
-      <p class="hero-sub">Evry turns your goals into organized task lists, automatically prioritizes what matters most, and keeps every project on track — so you spend less time planning and more time doing.</p>
+      <p class="hero-sub">Turn the chaos in your head into clear, prioritized tasks — built for ADHD, OCD, and every kind of mind.</p>
       <div class="hero-ctas">
         <a href="#get-started" class="btn btn-primary btn-lg">
           Get Started Free
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
         </a>
+        <a href="#brain" class="btn btn-outline btn-lg">ADHD &amp; OCD features</a>
       </div>
     </div>
 
     <div class="hero-visual reveal reveal-delay">
-      <img class="art hero-art-girl-large" src="assets/girl-thinking.png" alt="Illustration of a woman relaxing in an armchair with headphones on, pen in hand, jotting down her to-do list">
+      <img class="art hero-art-girl-large" src="GirlThinkingNew.png" alt="Illustration of a woman relaxing in an armchair with headphones on, pen in hand, jotting down her to-do list">
     </div>
   </div>
-</section>
 
-<!-- ============ STATS BAR ============ -->
-<section class="stats-bar">
-  <div class="container stats-inner">
-    <div class="stat"><strong>2.4M+</strong><span>Tasks completed monthly</span></div>
-    <div class="stat"><strong>98%</strong><span>Say Evry saves them time</span></div>
-    <div class="stat"><strong>4.9<span class="stat-star">★</span></strong><span>Average user rating</span></div>
-    <div class="stat"><strong>150+</strong><span>Countries using Evry</span></div>
+  <!-- Stats pinned to the bottom of the hero viewport -->
+  <div class="hero-stats">
+    <div class="container stats-inner">
+      <div class="stat"><strong>2.4M+</strong><span>Tasks completed monthly</span></div>
+      <div class="stat"><strong>68%</strong><span>Users report reduced anxiety</span></div>
+      <div class="stat"><strong>4.9<span class="stat-star">★</span></strong><span>Average user rating</span></div>
+      <div class="stat"><strong>150+</strong><span>Countries using Evry</span></div>
+    </div>
   </div>
 </section>
 
@@ -79,53 +93,127 @@
 <section class="section" id="features">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">Features</span>
-      <h2>Everything you need to stay on top of everything.</h2>
-      <p>From quick personal to-dos to complex, multi-person projects — Evry adapts to how you actually work.</p>
+      <h2>Three tools that change everything.</h2>
+      <p>Brain Dump, Focus Mode, and Calendar Integration — Evry's most powerful features, designed around the way your brain actually works.</p>
     </div>
 
-    <!-- Mobile-only tab bar: lets small screens jump straight to one feature
-         instead of scrolling past all six full cards. Hidden on desktop. -->
     <div class="feature-tabs" id="featureTabs" role="tablist" aria-label="Features">
-      <button class="feature-tab grad-1 active" data-index="0" role="tab" aria-selected="true" aria-label="Smart To-Do Lists"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></button>
-      <button class="feature-tab grad-2" data-index="1" role="tab" aria-selected="false" aria-label="Project Task Boards"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></button>
-      <button class="feature-tab grad-3" data-index="2" role="tab" aria-selected="false" aria-label="AI Task Generation"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2l1.9 5.8L20 9.5l-5.8 1.9L12 17l-1.9-5.6L4 9.5l6.1-1.7L12 2z"/></svg></button>
-      <button class="feature-tab grad-4" data-index="3" role="tab" aria-selected="false" aria-label="AI Prioritization"><svg viewBox="0 0 24 24" fill="none" stroke="#3e3e3e" stroke-width="2"><path d="M4 21v-7M4 10V3M12 21v-11M12 6V3M20 21v-5M20 12V3"/><path d="M1 14h6M9 8h6M17 16h6"/></svg></button>
-      <button class="feature-tab grad-5" data-index="4" role="tab" aria-selected="false" aria-label="Dictation"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v4"/><path d="M8 23h8"/></svg></button>
-      <button class="feature-tab grad-6" data-index="5" role="tab" aria-selected="false" aria-label="Cross-Platform Sync"><svg viewBox="0 0 24 24" fill="none" stroke="#3e3e3e" stroke-width="2"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 0 0 1.946-.806 3.42 3.42 0 0 1 4.438 0 3.42 3.42 0 0 0 1.946.806 3.42 3.42 0 0 1 3.138 3.138 3.42 3.42 0 0 0 .806 1.946 3.42 3.42 0 0 1 0 4.438 3.42 3.42 0 0 0-.806 1.946 3.42 3.42 0 0 1-3.138 3.138 3.42 3.42 0 0 0-1.946.806 3.42 3.42 0 0 1-4.438 0 3.42 3.42 0 0 0-1.946-.806 3.42 3.42 0 0 1-3.138-3.138 3.42 3.42 0 0 0-.806-1.946 3.42 3.42 0 0 1 0-4.438 3.42 3.42 0 0 0 .806-1.946 3.42 3.42 0 0 1 3.138-3.138z"/></svg></button>
+      <button class="feature-tab grad-1 active" data-index="0" role="tab" aria-selected="true" aria-label="Brain Dump"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
+      <button class="feature-tab grad-4" data-index="1" role="tab" aria-selected="false" aria-label="Focus Mode"><svg viewBox="0 0 24 24" fill="none" stroke="#3e3e3e" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></button>
+      <button class="feature-tab grad-5" data-index="2" role="tab" aria-selected="false" aria-label="Calendar Integration"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>
     </div>
 
     <div class="feature-grid" id="featureGrid">
-      <div class="feature-card reveal active" data-index="0">
-        <div class="feature-icon grad-1"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
-        <h3>Smart To-Do Lists</h3>
-        <p>Capture tasks in seconds with natural language — "Call mom Friday at 5pm" becomes a scheduled task automatically.</p>
+      <div class="feature-card fc-dump reveal active" data-index="0">
+        <div class="feature-icon grad-1"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <span class="feature-condition-tag feature-tag-adhd">ADHD</span>
+        <h3>Brain Dump</h3>
+        <p>Pour out your thoughts — no organizing needed. Evry turns the chaos into a clean task list.</p>
       </div>
-      <div class="feature-card reveal" data-index="1">
-        <div class="feature-icon grad-2"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
-        <h3>Project Task Boards</h3>
-        <p>Group tasks into projects with progress tracking, due dates, and shared visibility for the whole team.</p>
+      <div class="feature-card fc-focus reveal" data-index="1">
+        <div class="feature-icon grad-4"><svg viewBox="0 0 24 24" fill="none" stroke="#3e3e3e" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></div>
+        <span class="feature-condition-tag feature-tag-adhd">ADHD</span>
+        <h3>Focus Mode</h3>
+        <p>One task. Full screen. Nothing else.</p>
       </div>
-      <div class="feature-card reveal" data-index="2">
-        <div class="feature-icon grad-3"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2l1.9 5.8L20 9.5l-5.8 1.9L12 17l-1.9-5.6L4 9.5l6.1-1.7L12 2z"/></svg></div>
-        <h3>AI Task Generation</h3>
-        <p>Give Evry a goal like "Launch new website" and it drafts a complete, sequenced task list to get you there.</p>
+      <div class="feature-card fc-calendar reveal" data-index="2">
+        <div class="feature-icon grad-5"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        <h3>Calendar Integration</h3>
+        <p>Syncs with Apple Calendar and Google Calendar — everything in one view.</p>
       </div>
-      <div class="feature-card reveal" data-index="3">
-        <div class="feature-icon grad-4"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 21v-7M4 10V3M12 21v-11M12 6V3M20 21v-5M20 12V3"/><path d="M1 14h6M9 8h6M17 16h6"/></svg></div>
-        <h3>AI Prioritization</h3>
-        <p>Evry weighs deadlines, effort, and dependencies to automatically rank what you should tackle first.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BRAIN SECTION (ADHD / OCD) ============ -->
+<section class="section brain-section" id="brain">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Your brain works differently.<br>Evry is built for it.</h2>
+      <p>Purpose-built for ADHD, OCD, and every mind in between.</p>
+    </div>
+
+    <div class="brain-panels">
+
+      <!-- ADHD Panel -->
+      <div class="brain-panel brain-panel-adhd reveal">
+        <div class="brain-panel-top">
+          <span class="brain-badge brain-badge-adhd">ADHD</span>
+          <h3>Stop spinning,<br>start doing.</h3>
+          <p>One clear next step, without overwhelming choices.</p>
+        </div>
+        <div class="brain-features">
+          <div class="brain-feature">
+            <div class="brain-feat-icon brain-feat-amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            </div>
+            <div>
+              <h4>What First?</h4>
+              <p>One tap picks your best next task based on energy and urgency.</p>
+            </div>
+          </div>
+          <div class="brain-feature">
+            <div class="brain-feat-icon brain-feat-amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div>
+              <h4>Brain Dump Mode</h4>
+              <p>Type the chaos — Evry groups and prioritizes it instantly.</p>
+            </div>
+          </div>
+          <div class="brain-feature">
+            <div class="brain-feat-icon brain-feat-amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+            </div>
+            <div>
+              <h4>Focus Mode</h4>
+              <p>One task, full screen. Nothing else to distract you.</p>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="feature-card reveal" data-index="4">
-        <div class="feature-icon grad-5"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v4"/><path d="M8 23h8"/></svg></div>
-        <h3>Dictation</h3>
-        <p>Just talk it out. Ramble, think out loud, backtrack — Evry listens, filters out the "umms" and "ahhs," and turns what you said into clear, organized tasks.</p>
+
+      <!-- OCD Panel -->
+      <div class="brain-panel brain-panel-ocd reveal reveal-delay">
+        <div class="brain-panel-top">
+          <span class="brain-badge brain-badge-ocd">OCD</span>
+          <h3>Structure you can<br>count on.</h3>
+          <p>Rock-solid routines and undeniable proof that nothing was missed.</p>
+        </div>
+        <div class="brain-features">
+          <div class="brain-feature">
+            <div class="brain-feat-icon brain-feat-ink">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            </div>
+            <div>
+              <h4>Routine Builder</h4>
+              <p>Daily rituals that run automatically, every time, in the right order.</p>
+            </div>
+          </div>
+          <div class="brain-feature">
+            <div class="brain-feat-icon brain-feat-ink">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg>
+            </div>
+            <div>
+              <h4>Completion Certainty</h4>
+              <p>Every task permanently logged — no second-guessing.</p>
+            </div>
+          </div>
+          <div class="brain-feature">
+            <div class="brain-feat-icon brain-feat-ink">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <div>
+              <h4>Consistency Tracking</h4>
+              <p>Visual streaks show exactly where your routine stands.</p>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="feature-card reveal" data-index="5">
-        <div class="feature-icon grad-6"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 0 0 1.946-.806 3.42 3.42 0 0 1 4.438 0 3.42 3.42 0 0 0 1.946.806 3.42 3.42 0 0 1 3.138 3.138 3.42 3.42 0 0 0 .806 1.946 3.42 3.42 0 0 1 0 4.438 3.42 3.42 0 0 0-.806 1.946 3.42 3.42 0 0 1-3.138 3.138 3.42 3.42 0 0 0-1.946.806 3.42 3.42 0 0 1-4.438 0 3.42 3.42 0 0 0-1.946-.806 3.42 3.42 0 0 1-3.138-3.138 3.42 3.42 0 0 0-.806-1.946 3.42 3.42 0 0 1 0-4.438 3.42 3.42 0 0 0 .806-1.946 3.42 3.42 0 0 1 3.138-3.138z"/></svg></div>
-        <h3>Cross-Platform Sync</h3>
-        <p>Desktop, tablet, phone — your tasks update instantly everywhere, even offline.</p>
-      </div>
+    </div>
+
+    <div class="brain-quote reveal">
+      <blockquote>"Evry doesn't judge how your brain works. It just helps it work better."</blockquote>
     </div>
   </div>
 </section>
@@ -134,74 +222,41 @@
 <section class="section ai-section" id="ai">
   <div class="container ai-inner">
     <div class="ai-visual reveal">
-      <img class="art ai-art-dog-large" src="assets/dog-transparent.png" alt="Illustration of a dog trotting along with a checklist held in its mouth">
+      <img class="art ai-art-dog-large" src="assets/DogNoBackground.png" alt="Illustration of a dog trotting along with a checklist held in its mouth">
     </div>
 
     <div class="ai-copy reveal reveal-delay">
       <h2>The assistant that plans <span class="text-accent">before you ask.<svg class="squiggle" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0,6 Q10,0 20,6 T40,6 T60,6 T80,6 T100,6 T120,6 T140,6 T160,6 T180,6 T200,6"/></svg></span></h2>
-      <p class="hero-sub">Evry is committed to making AI tools that actually improve your life, save you time, and lower stress.</p>
+      <p class="hero-sub">AI tools that actually give you back your time.</p>
 
       <div class="ai-points">
         <div class="ai-point">
           <div class="ai-point-num">01</div>
-          <div><h4>Automatic To-Do Lists</h4><p>Generate a to-do list with the single press of a button. Evry will compose based on your task history.</p></div>
+          <div><h4>Automatic Project Planning</h4><p>Describe a project in plain English — Evry builds the plan.</p></div>
         </div>
         <div class="ai-point">
           <div class="ai-point-num">02</div>
-          <div><h4>Intelligent Sorting and Prioritization</h4><p>Evry ranks tasks by urgency, effort, and dependencies, ensuring you go about your day in the most efficient way possible.</p></div>
+          <div><h4>Intelligent Sorting &amp; Prioritization</h4><p>Always know what to work on next.</p></div>
         </div>
         <div class="ai-point">
           <div class="ai-point-num">03</div>
-          <div><h4>Project Planning</h4><p>Just describe your project in plain English and Evry will create itemized tasks for you.</p></div>
-        </div>
-        <div class="ai-point">
-          <div class="ai-point-num">04</div>
-          <div><h4>ADHD Support Tools</h4><p>Having a hard time picking which tasks to start with? Just press a button and Evry will help you out.</p></div>
+          <div><h4>Brain Dump</h4><p>Speak or type freely — Evry organizes it instantly.</p></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ HOW IT WORKS ============ -->
-<section class="section how-section">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">How it works</span>
-      <h2>From idea to done in three steps.</h2>
-    </div>
-    <div class="how-grid">
-      <div class="how-step reveal">
-        <div class="how-num">1</div>
-        <h3>Tell Evry your goal</h3>
-        <p>Type or speak a project, deadline, or single task — Evry understands plain language.</p>
-      </div>
-      <div class="how-connector" aria-hidden="true"></div>
-      <div class="how-step reveal">
-        <div class="how-num">2</div>
-        <h3>AI builds your plan</h3>
-        <p>Evry generates, sequences, and prioritizes the tasks needed to reach that goal.</p>
-      </div>
-      <div class="how-connector" aria-hidden="true"></div>
-      <div class="how-step reveal">
-        <div class="how-num">3</div>
-        <h3>Track and adjust</h3>
-        <p>Check things off, and Evry re-prioritizes the rest in real time as your day changes.</p>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- ============ ILLUSTRATION / BRAND MOMENT ============ -->
 <section class="section illo-section">
   <div class="container illo-inner">
     <div class="illo-copy reveal">
-      <span class="eyebrow">Less busywork</span>
-      <h2>Built so your day can actually end.</h2>
-      <p>Evry handles the planning, the prioritizing, and the follow-through — so when your list is clear, it's actually clear. No re-checking, no mental tabs left open. Just done, and free to do nothing at all.</p>
+      <h2>Built so your brain can actually rest.</h2>
+      <p>Evry handles the planning and the "did I miss anything?" — so when your list is clear, it's actually clear.</p>
     </div>
     <div class="illo-visual reveal reveal-delay">
-      <img class="art illo-art-cat" src="assets/cat.png" alt="Illustration of a cat napping on a shelf beside a potted plant">
+      <img class="art illo-art-girl" src="assets/GirlSittingEyesOpen.png" alt="Illustration of a girl sitting relaxed, eyes open and at ease">
     </div>
   </div>
 </section>
@@ -210,15 +265,46 @@
 <section class="section screenshots-section" id="screenshots">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">Screenshots</span>
-      <h2>A closer look at Evry.</h2>
-      <p>Clean, focused screens that put your tasks — and your AI assistant — front and center.</p>
+      <h2>Three views. One calm mind.</h2>
+      <p>From your daily task list to AI-powered Brain Dump to laser-focused Pomodoro sessions.</p>
     </div>
 
     <div class="screens-row reveal">
-      <div class="phone">
-        <div class="phone-viewport">
-        <div class="phone-screen">
+
+      <!-- Phone 1: Brain Dump -->
+      <div class="phone phone-sm screens-side">
+        <div class="phone-viewport"><div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="app-topbar">
+            <div>
+              <span class="app-eyebrow">BRAIN DUMP</span>
+              <h3 class="app-title">Let it all out <svg width="13" height="13" viewBox="0 0 24 24" fill="#ebc580"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg></h3>
+            </div>
+          </div>
+          <div class="dump-bubble">
+            <p>"...so I need to, uhm, finish the slides for Friday's meeting... also call the dentist at some point... oh and groceries, definitely groceries..."</p>
+            <div class="dump-wave">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="dump-divider">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--c-amber)"><path d="M12 2l1.9 5.8L20 9.5l-5.8 1.9L12 17l-1.9-5.6L4 9.5l6.1-1.7L12 2z"/></svg>
+            AI Generated
+          </div>
+          <div class="task-card"><span class="task-check task-check-done"></span><div class="task-body"><p>Finish slides for Friday</p><span class="tag tag-green">Today</span></div></div>
+          <div class="task-card"><span class="task-check task-check-done"></span><div class="task-body"><p>Schedule dentist appt.</p><span class="tag tag-green">This week</span></div></div>
+          <div class="task-card"><span class="task-check task-check-done"></span><div class="task-body"><p>Buy groceries</p><span class="tag tag-green">Today</span></div></div>
+          <div class="app-bottomnav">
+            <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span>Inbox</span></div>
+            <div class="nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Dump</span></div>
+            <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Phone 2: Today view (center, full size) -->
+      <div class="phone screens-center">
+        <div class="phone-viewport"><div class="phone-screen">
           <div class="dynamic-island"></div>
           <div class="app-topbar">
             <div>
@@ -232,41 +318,64 @@
               <button class="app-icon-btn outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
             </div>
           </div>
-
           <div class="app-progress">
             <div class="app-progress-labels"><span>16 of 19 done</span><span class="pct">84%</span></div>
             <div class="progress-track"><div class="progress-fill" style="width:84%"></div></div>
           </div>
-
-          <div class="task-card">
-            <span class="task-check"></span>
-            <div class="task-body"><p>Add animations to every single app feature</p><span class="tag tag-green">Today</span></div>
-            <svg class="task-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg>
-          </div>
-          <div class="task-card">
-            <span class="task-check"></span>
-            <div class="task-body"><p>Adopt a cat</p><span class="tag tag-green">Today</span></div>
-            <svg class="task-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg>
-          </div>
-          <div class="task-card">
-            <span class="task-check"></span>
-            <div class="task-body"><p>Buy groceries</p><span class="tag tag-green">Today</span></div>
-            <svg class="task-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg>
-          </div>
-          <div class="task-card task-card-ai">
-            <span class="task-check"></span>
-            <div class="task-body"><p>Prep quarterly report outline</p><span class="tag tag-purple"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.8L20 9.5l-5.8 1.9L12 17l-1.9-5.6L4 9.5l6.1-1.7L12 2z"/></svg> AI Suggested</span></div>
-            <svg class="task-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg>
-          </div>
-
+          <div class="task-card"><span class="task-check"></span><div class="task-body"><p>Finish presentation slides</p><span class="tag tag-green">Today</span></div><svg class="task-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg></div>
+          <div class="task-card"><span class="task-check"></span><div class="task-body"><p>Call the doctor's office</p><span class="tag tag-green">Today</span></div><svg class="task-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg></div>
+          <div class="task-card"><span class="task-check"></span><div class="task-body"><p>Buy groceries</p><span class="tag tag-green">Today</span></div><svg class="task-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg></div>
+          <div class="task-card task-card-ai"><span class="task-check"></span><div class="task-body"><p>Prep quarterly report outline</p><span class="tag tag-purple"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.8L20 9.5l-5.8 1.9L12 17l-1.9-5.6L4 9.5l6.1-1.7L12 2z"/></svg> AI Suggested</span></div><svg class="task-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg></div>
           <div class="app-bottomnav">
             <div class="nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span>Inbox</span></div>
             <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span>Projects</span></div>
             <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></div>
           </div>
-        </div>
-        </div>
+        </div></div>
       </div>
+
+      <!-- Phone 3: Focus Mode -->
+      <div class="phone phone-sm screens-side">
+        <div class="phone-viewport"><div class="phone-screen">
+          <div class="dynamic-island"></div>
+          <div class="app-topbar">
+            <div>
+              <span class="app-eyebrow">FOCUS MODE</span>
+              <h3 class="app-title">Pomodoro</h3>
+            </div>
+          </div>
+          <div class="focus-task-strip">
+            <span class="focus-task-label">Now working on</span>
+            <p class="focus-task-name">Finish presentation slides</p>
+          </div>
+          <div class="focus-ring-wrap">
+            <svg class="focus-ring" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="#f0e8dd" stroke-width="8"/>
+              <circle cx="60" cy="60" r="52" fill="none" stroke="#ebc580" stroke-width="8"
+                stroke-dasharray="326.7" stroke-dashoffset="100" stroke-linecap="round"
+                transform="rotate(-90 60 60)"/>
+            </svg>
+            <div class="focus-time-inner">
+              <span class="focus-time">18:32</span>
+              <span class="focus-time-label">remaining</span>
+            </div>
+          </div>
+          <div class="focus-actions">
+            <button class="focus-btn-pause">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+              Pause
+            </button>
+            <button class="focus-btn-skip">Skip →</button>
+          </div>
+          <div class="focus-session-info">Session 2 of 4 · 5 min break up next</div>
+          <div class="app-bottomnav">
+            <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span>Inbox</span></div>
+            <div class="nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg><span>Focus</span></div>
+            <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></div>
+          </div>
+        </div></div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -276,7 +385,7 @@
   <div class="container">
     <div class="testimonials-head reveal">
       <h2>The most loved app for<br>peace of mind and productivity.</h2>
-      <p>Evry has earned 4.9 stars in the App Store, and is trusted by thousands who used to drown in sticky notes.</p>
+      <p>4.9 stars in the App Store, trusted by thousands who used to drown in sticky notes.</p>
       <div class="big-stars" role="img" aria-label="Rated 4.9 out of 5 stars">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.7-5.4 4.6 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.3l7.1-.7L12 2z"/></svg>
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.7-5.4 4.6 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.3l7.1-.7L12 2z"/></svg>
@@ -296,6 +405,14 @@
         </div>
         <p>Once every 2-3 years, I stumble across a truly outstanding app — UX, pricing, task suggestions, <span class="t-mention">@Evry</span> has it all and I love it.</p>
       </div>
+      <div class="testimonial-card testimonial-card-adhd">
+        <div class="testimonial-top">
+          <span class="t-avatar" style="background:#8c8073">S</span>
+          <div class="testimonial-who"><strong>Sarah K.</strong><span>@sarahk_adhd</span></div>
+          <span class="t-condition-badge t-badge-adhd">ADHD</span>
+        </div>
+        <p>I've tried every productivity app. Most make ADHD worse — more clutter, more decisions. <span class="t-mention">@Evry</span>'s "What First?" button is genuinely life-changing. I actually start my day now.</p>
+      </div>
       <div class="testimonial-card">
         <div class="testimonial-top">
           <span class="t-avatar" style="background:#8c8073">J</span>
@@ -303,12 +420,28 @@
         </div>
         <p>The AI-generated task lists are scary good. I describe a project and <span class="t-mention">@Evry</span> hands me a plan I'd have spent an hour writing myself.</p>
       </div>
+      <div class="testimonial-card testimonial-card-ocd">
+        <div class="testimonial-top">
+          <span class="t-avatar" style="background:#6d6d6d">M</span>
+          <div class="testimonial-who"><strong>Marcus D.</strong><span>@marcus_builds</span></div>
+          <span class="t-condition-badge t-badge-ocd">OCD</span>
+        </div>
+        <p>The Routine Builder is everything I didn't know I needed. My morning routine runs the same every day, in the right order, and I can see proof it was done. Zero anxiety about missing something.</p>
+      </div>
       <div class="testimonial-card">
         <div class="testimonial-top">
           <span class="t-avatar" style="background:#6d6d6d">M</span>
           <div class="testimonial-who"><strong>Maya S.</strong><span>@mayaplans</span></div>
         </div>
         <p>Prioritization used to be my job. Now <span class="t-mention">@Evry</span> tells me what to do first and it's actually right most of the time.</p>
+      </div>
+      <div class="testimonial-card testimonial-card-adhd">
+        <div class="testimonial-top">
+          <span class="t-avatar" style="background:#b6ada5">E</span>
+          <div class="testimonial-who"><strong>Emma T.</strong><span>@emma_neurodivergent</span></div>
+          <span class="t-condition-badge t-badge-both">ADHD + OCD</span>
+        </div>
+        <p>Having both ADHD and OCD felt like being pulled in two directions. <span class="t-mention">@Evry</span> handles both — the chaos and the need for order — better than any other app I've found.</p>
       </div>
       <div class="testimonial-card">
         <div class="testimonial-top">
@@ -332,20 +465,19 @@
 <section class="section pricing-section" id="pricing">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">Pricing</span>
       <h2>Simple plans that grow with you.</h2>
-      <p>Start free. Upgrade when you need more AI power and team collaboration.</p>
+      <p>Start free. Upgrade when you need more AI power and ADHD/OCD features.</p>
     </div>
 
     <div class="pricing-grid">
       <div class="price-card reveal">
-        <h3>Personal</h3>
-        <p class="price-desc">For individuals getting organized.</p>
+        <h3>Free</h3>
+        <p class="price-desc">Get started at no cost, forever.</p>
         <div class="price"><span class="price-amt">$0</span><span class="price-per">/forever</span></div>
         <ul class="price-list">
           <li>Unlimited to-do lists</li>
           <li>3 active projects</li>
-          <li>25 AI task generations / mo</li>
+          <li>10 AI task generations / mo</li>
           <li>Cross-platform sync</li>
         </ul>
         <a href="#get-started" class="btn btn-outline btn-block">Get Started</a>
@@ -354,30 +486,31 @@
       <div class="price-card price-card-featured reveal">
         <span class="price-badge">Most Popular</span>
         <h3>Pro</h3>
-        <p class="price-desc">For power users and AI-first planning.</p>
+        <p class="price-desc">Full AI power and every feature unlocked.</p>
         <div class="price"><span class="price-amt">$9</span><span class="price-per">/month</span></div>
         <ul class="price-list">
           <li>Unlimited projects</li>
           <li>Unlimited AI generations</li>
-          <li>Smart daily prioritization</li>
+          <li>What First? &amp; Focus Mode</li>
+          <li>Routine Builder</li>
           <li>Advanced reminders</li>
           <li>Priority support</li>
         </ul>
-        <a href="#get-started" class="btn btn-primary btn-block">Start Free Trial</a>
+        <a href="#get-started" class="btn btn-primary btn-block">Start Free Trial →</a>
       </div>
 
       <div class="price-card reveal">
-        <h3>Team</h3>
-        <p class="price-desc">For teams shipping projects together.</p>
-        <div class="price"><span class="price-amt">$19</span><span class="price-per">/user/mo</span></div>
+        <h3>Lite</h3>
+        <p class="price-desc">A little AI, without the full commitment.</p>
+        <div class="price"><span class="price-amt">$4</span><span class="price-per">/month</span></div>
         <ul class="price-list">
-          <li>Everything in Pro</li>
-          <li>Shared team projects</li>
-          <li>Workload balancing AI</li>
-          <li>Admin & permission controls</li>
-          <li>Dedicated onboarding</li>
+          <li>Unlimited to-do lists</li>
+          <li>Unlimited projects</li>
+          <li>50 AI task generations / mo</li>
+          <li>What First?</li>
+          <li>Cross-platform sync</li>
         </ul>
-        <a href="#get-started" class="btn btn-outline btn-block">Contact Sales</a>
+        <a href="#get-started" class="btn btn-outline btn-block">Get Started</a>
       </div>
     </div>
   </div>
@@ -387,11 +520,24 @@
 <section class="section faq-section" id="faq">
   <div class="container container-narrow">
     <div class="section-head reveal">
-      <span class="eyebrow">FAQ</span>
       <h2>Questions, answered.</h2>
     </div>
 
     <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>How does Evry actually help with ADHD?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-answer"><p>Evry addresses ADHD's core challenges: decision paralysis, task initiation, and overanalyzing. AI tools like "Brain Dump" allow the user to ramble their thoughts out loud and let Evry filter out "uhms" and "ahs" and create a detailed To-Do list automatically. Evry also features Focus mode, an oversimplified app layout that leverages a Pomodoro system, in addition to even more support tools.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>Can Evry help with OCD-related routine checking?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-answer"><p>Yes. The Routine Builder creates predictable, repeating structures you can count on. Completion history and streaks give you verifiable proof that tasks were done — reducing the urge to re-check. Every completed item is permanently logged so you always have certainty.</p></div>
+      </div>
       <div class="faq-item">
         <button class="faq-question">
           <span>How does Evry's AI actually generate tasks?</span>
@@ -411,14 +557,14 @@
           <span>Is Evry available on mobile and desktop?</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
         </button>
-        <div class="faq-answer"><p>Yes — Evry is fully responsive and works seamlessly across desktop browsers, tablets, and phones, with your data synced instantly across every device.</p></div>
+        <div class="faq-answer"><p>Yes — Evry works seamlessly across desktop browsers, tablets, and phones, with your data synced instantly across every device, even offline.</p></div>
       </div>
       <div class="faq-item">
         <button class="faq-question">
-          <span>How does team collaboration work?</span>
+          <span>What features are included in the free plan?</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
         </button>
-        <div class="faq-answer"><p>On the Team plan, you can share projects, assign tasks, and let Evry's workload-balancing AI recommend who should pick up what based on current capacity.</p></div>
+        <div class="faq-answer"><p>The Free plan features full To-Do list functionality, cloud syncing, basic project tools, and a free one-week trial of Pro. Features like full calendar integration, AI Tools, and additional app color schemes are limited to Pro and Lite plans.</p></div>
       </div>
       <div class="faq-item">
         <button class="faq-question">
@@ -431,16 +577,19 @@
   </div>
 </section>
 
-<!-- ============ CTA ============ -->
+<!-- ============ CONTACT ============ -->
 <section class="cta-section" id="get-started">
   <div class="container cta-inner reveal">
-    <h2>Ready to let AI plan your day?</h2>
-    <p>Join thousands of people who let Evry handle the planning, so they can focus on doing.</p>
-    <form class="cta-form" id="ctaForm">
-      <input type="email" placeholder="you@example.com" required aria-label="Email address">
-      <button type="submit" class="btn btn-primary btn-lg">Get Started Free</button>
+    <h2>Have a question?<br>We'd love to help.</h2>
+    <p>Whether you're curious about features, pricing, or ADHD/OCD support — drop us a message.</p>
+    <form class="contact-form" id="contactForm">
+      <div class="contact-row">
+        <input type="text" id="contactName" placeholder="Your name" required aria-label="Name">
+        <input type="email" id="contactEmail" placeholder="Your email" required aria-label="Email">
+      </div>
+      <textarea id="contactMessage" placeholder="Your question or message..." required aria-label="Message" rows="4"></textarea>
+      <button type="submit" class="btn btn-primary btn-lg">Send Message</button>
     </form>
-    <p class="cta-fine">No credit card required · Free forever plan</p>
   </div>
 </section>
 
@@ -453,10 +602,10 @@
       <a href="#top" class="brand">
         <img src="assets/textlogo.png" alt="Evry" class="brand-textlogo footer-textlogo">
       </a>
-      <p>The AI-powered task manager that plans your day before you ask.</p>
+      <p>The AI-powered task manager built for every kind of mind — including ADHD and OCD.</p>
       <div class="footer-contact">
         <a href="tel:+18885550142">(888) 555-0142</a>
-        <a href="mailto:hello@evryapp.com">hello@evryapp.com</a>
+        <a href="mailto:EvryToDo@gmail.com">EvryToDo@gmail.com</a>
       </div>
       <div class="social-links">
         <a href="#" aria-label="Twitter / X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.9l-5.4-6.9L4.4 22H1.3l8.1-9.3L1 2h7.1l4.9 6.3zm-1.2 18h1.9L7.4 4H5.4z"/></svg></a>
@@ -470,6 +619,7 @@
     <div class="footer-col">
       <h4>Product</h4>
       <a href="#features">Features</a>
+      <a href="#brain">ADHD &amp; OCD</a>
       <a href="#ai">AI Tools</a>
       <a href="#screenshots">Screenshots</a>
       <a href="#pricing">Pricing</a>

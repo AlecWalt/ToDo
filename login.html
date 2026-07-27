@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log In — Evry</title>
+<meta name="description" content="Log in to your Evry account.">
+<link rel="icon" type="image/png" href="assets/logo-with-bg.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="login-page">
+
+  <header class="login-header-bar">
+    <a href="index.html" class="back-link">← Back to Evry</a>
+    <a href="index.html" class="brand">
+      <img src="assets/textlogo.png" alt="Evry" class="brand-textlogo" style="height:36px">
+    </a>
+  </header>
+
+  <main class="login-main">
+    <div class="login-card">
+      <h1>Welcome back</h1>
+      <p class="login-subtitle">Log in to your Evry account to continue.</p>
+
+      <form id="loginForm">
+        <div class="form-field">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email" required>
+        </div>
+        <div class="form-field">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password" required>
+        </div>
+        <a href="#" class="login-forgot">Forgot password?</a>
+        <button type="submit" class="login-btn">Log In</button>
+      </form>
+
+      <div class="login-divider"><span>or</span></div>
+
+      <p class="login-signup-row">
+        Don't have an account? <a href="index.html#get-started">Get Started Free →</a>
+      </p>
+    </div>
+  </main>
+
+  <footer class="login-footer-bar">
+    <p>© 2026 Evry. All rights reserved. · <a href="index.html#faq" style="color:inherit">FAQ</a> · <a href="mailto:EvryToDo@gmail.com" style="color:inherit">Contact</a></p>
+  </footer>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector('.login-btn');
+      btn.textContent = 'Logging in…';
+      btn.disabled = true;
+      // Placeholder — connect to your auth backend here
+      setTimeout(() => {
+        btn.textContent = 'Log In';
+        btn.disabled = false;
+        alert('Login backend not yet connected. Coming soon!');
+      }, 1200);
+    });
+  </script>
+</body>
+</html>

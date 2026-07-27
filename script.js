@@ -66,16 +66,16 @@ document.querySelectorAll('.faq-item').forEach(item => {
   });
 });
 
-// Header shadow on scroll
+// Header scrolled state — logo translates from below-nav to inline-nav position
 const header = document.getElementById('siteHeader');
 window.addEventListener('scroll', () => {
-  header.style.boxShadow = window.scrollY > 8 ? '0 4px 20px -8px rgba(62,62,62,.15)' : 'none';
-});
+  header.classList.toggle('scrolled', window.scrollY > 8);
+}, { passive: true });
 
 // Hero headline word rotation
 const heroWordEl = document.getElementById('heroWordRotate');
 if (heroWordEl) {
-  const heroWords = ['Organize', 'Simplify', 'Streamline', 'Automate', 'Declutter', 'Complete'];
+  const heroWords = ['Organize', 'Focus', 'Simplify', 'Prioritize', 'Plan', 'Accomplish', 'Clear', 'Complete'];
   let heroWordIndex = 0;
   setInterval(() => {
     heroWordEl.style.opacity = '0';
@@ -87,105 +87,26 @@ if (heroWordEl) {
   }, 2400);
 }
 
-// Testimonial ticker — auto-scrolls continuously, pauses on hover/hold,
-// speeds up on a flick, and loops seamlessly via a duplicated card set.
-const testimonialScroll = document.getElementById('testimonialScroll');
+// Testimonial carousel — duplicate cards so the CSS marquee animation loops seamlessly.
 const testimonialTrack = document.getElementById('testimonialTrack');
-if (testimonialScroll && testimonialTrack) {
-  // Duplicate the cards once so the track can wrap seamlessly.
-  const originalCards = Array.from(testimonialTrack.children);
-  originalCards.forEach(card => {
+if (testimonialTrack) {
+  Array.from(testimonialTrack.children).forEach(card => {
     const clone = card.cloneNode(true);
     clone.setAttribute('aria-hidden', 'true');
     testimonialTrack.appendChild(clone);
   });
-
-  const BASE_SPEED = 0.6; // px per frame
-  const MAX_SPEED = 18;
-  let halfWidth = 0;
-  let speed = BASE_SPEED;
-  let hoverPaused = false;
-  let dragging = false;
-  let dragStartX = 0;
-  let dragStartScroll = 0;
-  let lastX = 0;
-  let lastT = 0;
-  let velocity = 0; // px per ms, from most recent pointer move
-
-  function measure() {
-    halfWidth = testimonialTrack.scrollWidth / 2;
-  }
-  measure();
-  window.addEventListener('resize', measure);
-  if (testimonialScroll.scrollLeft < 1) testimonialScroll.scrollLeft = 1;
-
-  function tick() {
-    if (!dragging && !hoverPaused && halfWidth > 0) {
-      testimonialScroll.scrollLeft += speed;
-      // Ease any fling speed back down to the steady auto-scroll pace.
-      speed += (BASE_SPEED - speed) * 0.02;
-      if (testimonialScroll.scrollLeft >= halfWidth) {
-        testimonialScroll.scrollLeft -= halfWidth;
-      } else if (testimonialScroll.scrollLeft <= 0) {
-        testimonialScroll.scrollLeft += halfWidth;
-      }
-    }
-    requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
-
-  // Desktop hover pause.
-  testimonialScroll.addEventListener('mouseenter', () => { hoverPaused = true; });
-  testimonialScroll.addEventListener('mouseleave', () => { hoverPaused = false; });
-
-  // Tap/click-and-hold to pause, drag to scroll, flick to speed it up.
-  testimonialScroll.addEventListener('pointerdown', (e) => {
-    dragging = true;
-    testimonialScroll.setPointerCapture(e.pointerId);
-    dragStartX = e.clientX;
-    dragStartScroll = testimonialScroll.scrollLeft;
-    lastX = e.clientX;
-    lastT = performance.now();
-    velocity = 0;
-  });
-
-  testimonialScroll.addEventListener('pointermove', (e) => {
-    if (!dragging) return;
-    const dx = e.clientX - dragStartX;
-    testimonialScroll.scrollLeft = dragStartScroll - dx;
-    const now = performance.now();
-    const dt = now - lastT;
-    if (dt > 0) velocity = (e.clientX - lastX) / dt;
-    lastX = e.clientX;
-    lastT = now;
-  });
-
-  function endDrag() {
-    if (!dragging) return;
-    dragging = false;
-    // An explicit release should always resume/show its momentum, even if
-    // the mouse happens to still be resting over the row afterward — hover
-    // pause is for passively sitting still, not for the moment right after
-    // an intentional flick.
-    hoverPaused = false;
-    // Convert the last pointer velocity (px/ms) into a fling speed
-    // (px/frame, ~16.7ms), in scroll terms (opposite the finger's direction).
-    const fling = -velocity * 16.7;
-    speed = Math.max(-MAX_SPEED, Math.min(MAX_SPEED, fling));
-    if (Math.abs(speed) < BASE_SPEED) speed = BASE_SPEED;
-  }
-  testimonialScroll.addEventListener('pointerup', endDrag);
-  testimonialScroll.addEventListener('pointercancel', endDrag);
 }
 
-// CTA form (demo only — no backend)
-const ctaForm = document.getElementById('ctaForm');
-ctaForm.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const input = ctaForm.querySelector('input');
-  const btn = ctaForm.querySelector('button');
-  const originalText = btn.textContent;
-  btn.textContent = 'You\'re on the list! 🎉';
-  input.value = '';
-  setTimeout(() => { btn.textContent = originalText; }, 2500);
-});
+// Contact form — builds a mailto link and opens the user's email client
+const contactForm = document.getElementById('contactForm');
+if (contactForm) {
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name    = document.getElementById('contactName').value.trim();
+    const email   = document.getElementById('contactEmail').value.trim();
+    const message = document.getElementById('contactMessage').value.trim();
+    const subject = encodeURIComponent(`Evry Question from ${name}`);
+    const body    = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+    window.location.href = `mailto:EvryToDo@gmail.com?subject=${subject}&body=${body}`;
+  });
+}
