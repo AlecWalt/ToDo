@@ -93,8 +93,8 @@
 <section class="section" id="features">
   <div class="container">
     <div class="section-head reveal">
-      <h2>Three tools that change everything.</h2>
-      <p>Brain Dump, Focus Mode, and Calendar Integration — Evry's most powerful features, designed around the way your brain actually works.</p>
+      <h2>Evrything simplified.</h2>
+      <p>Brain Dump, Focus Mode, Pomodoro Timers, Automatic Calendar Integration - Evry conslidates and simplifies your thoughts to make keeping track of things easy.</p>
     </div>
 
     <div class="feature-tabs" id="featureTabs" role="tablist" aria-label="Features">
@@ -281,19 +281,79 @@
               <h3 class="app-title">Let it all out <svg width="13" height="13" viewBox="0 0 24 24" fill="#ebc580"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg></h3>
             </div>
           </div>
-          <div class="dump-bubble">
-            <p>"...so I need to, uhm, finish the slides for Friday's meeting... also call the dentist at some point... oh and groceries, definitely groceries..."</p>
-            <div class="dump-wave">
-              <span></span><span></span><span></span><span></span><span></span>
+          <!--
+            Brain Dump demo — pure-CSS 6s looping animation, gated by IntersectionObserver
+            (see .bd-demo / .bd-play in script.js). One shared timeline drives every child so
+            the loop stays perfectly in sync; nothing is reflowed by JS.
+
+              0.0–0.5s ( 0%–  8%)  idle — mic at rest, breathing ring invites a tap
+              0.5–1.0s ( 8%– 17%)  tap bounce, ring/waveform spin up into "listening"
+              1.0–2.6s (17%– 43%)  words stream in one at a time (raw + filler mixed in)
+              2.5–3.6s (42%– 60%)  filler words strike through and fade — the "aha" beat
+              3.5–5.0s (58%– 83%)  transcript collapses, task cards land one by one
+              5.0–6.0s ( 83%–100%) hold, then everything resets for the next loop
+
+            Tweak timing by editing the keyframe percentages / animation-delay values in the
+            "Brain Dump demo" section of styles.css — the percentages map 1:1 to seconds
+            of a 6s cycle (10% = 0.6s).
+          -->
+          <div class="bd-demo" id="bdDemo" aria-hidden="true">
+
+            <div class="bd-mic-stage">
+              <button class="bd-mic-btn" type="button" tabindex="-1" aria-hidden="true">
+                <span class="bd-mic-ring"></span>
+                <svg class="bd-mic-icon" viewBox="0 0 24 24" fill="none" stroke="#3e3e3e" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
+                <span class="bd-eta-badge" aria-hidden="true">η</span>
+              </button>
+              <div class="bd-rec-wave" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <span class="bd-rec-label">Listening…</span>
+            </div>
+
+            <div class="bd-transcript">
+              <p class="bd-transcript-text">
+                <span class="bd-w" style="animation-delay:1.00s"><span class="bd-filler">Um,</span></span>
+                <span class="bd-w" style="animation-delay:1.07s"><span class="bd-filler">so</span></span>
+                <span class="bd-w" style="animation-delay:1.14s"><span class="bd-filler">basically</span></span>
+                <span class="bd-w" style="animation-delay:1.21s">I</span>
+                <span class="bd-w" style="animation-delay:1.28s">need</span>
+                <span class="bd-w" style="animation-delay:1.35s">to</span>
+                <span class="bd-w" style="animation-delay:1.42s">finish</span>
+                <span class="bd-w" style="animation-delay:1.49s">the</span>
+                <span class="bd-w" style="animation-delay:1.56s">slides</span>
+                <span class="bd-w" style="animation-delay:1.63s">for</span>
+                <span class="bd-w" style="animation-delay:1.70s">Friday,</span>
+                <span class="bd-w" style="animation-delay:1.77s"><span class="bd-filler">uh,</span></span>
+                <span class="bd-w" style="animation-delay:1.84s">call</span>
+                <span class="bd-w" style="animation-delay:1.91s">the</span>
+                <span class="bd-w" style="animation-delay:1.98s">dentist,</span>
+                <span class="bd-w" style="animation-delay:2.05s"><span class="bd-filler">oh</span></span>
+                <span class="bd-w" style="animation-delay:2.12s"><span class="bd-filler">also</span></span>
+                <span class="bd-w" style="animation-delay:2.19s">grab</span>
+                <span class="bd-w" style="animation-delay:2.26s">groceries.</span>
+              </p>
+            </div>
+
+            <div class="bd-tasks">
+              <div class="dump-divider bd-divider">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--c-amber)"><path d="M12 2l1.9 5.8L20 9.5l-5.8 1.9L12 17l-1.9-5.6L4 9.5l6.1-1.7L12 2z"/></svg>
+                AI Generated
+              </div>
+              <div class="task-card bd-task-card" style="animation-delay:0s">
+                <span class="task-check task-check-done"></span>
+                <div class="task-body"><p>Finish slides for Friday</p><span class="tag tag-green">Today</span></div>
+              </div>
+              <div class="task-card bd-task-card" style="animation-delay:.12s">
+                <span class="task-check task-check-done"></span>
+                <div class="task-body"><p>Call the dentist</p><span class="tag tag-green">This week</span></div>
+              </div>
+              <div class="task-card bd-task-card" style="animation-delay:.24s">
+                <span class="task-check task-check-done"></span>
+                <div class="task-body"><p>Grab groceries</p><span class="tag tag-green">Today</span></div>
+              </div>
             </div>
           </div>
-          <div class="dump-divider">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--c-amber)"><path d="M12 2l1.9 5.8L20 9.5l-5.8 1.9L12 17l-1.9-5.6L4 9.5l6.1-1.7L12 2z"/></svg>
-            AI Generated
-          </div>
-          <div class="task-card"><span class="task-check task-check-done"></span><div class="task-body"><p>Finish slides for Friday</p><span class="tag tag-green">Today</span></div></div>
-          <div class="task-card"><span class="task-check task-check-done"></span><div class="task-body"><p>Schedule dentist appt.</p><span class="tag tag-green">This week</span></div></div>
-          <div class="task-card"><span class="task-check task-check-done"></span><div class="task-body"><p>Buy groceries</p><span class="tag tag-green">Today</span></div></div>
           <div class="app-bottomnav">
             <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span>Inbox</span></div>
             <div class="nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Dump</span></div>

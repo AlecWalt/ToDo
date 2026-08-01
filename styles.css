@@ -882,6 +882,202 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 800; line-height
 }
 .task-check-done { background: var(--c-amber) !important; border-color: var(--c-amber) !important; }
 
+/* =====================================================================
+   Brain Dump demo — looping animation inside the phone-screen mockup.
+   Single 6s CSS timeline (no JS ticking); every child's keyframe
+   percentages map 1:1 to seconds of that cycle (10% = 0.6s):
+
+     0%–  8%  (0.0–0.5s)  idle — mic at rest, ring breathing
+     8%– 17%  (0.5–1.0s)  tap bounce, recording state engages
+    17%– 43%  (1.0–2.6s)  words stream in (filler mixed with real content)
+    42%– 60%  (2.5–3.6s)  filler words strike through + fade — the payoff
+    58%– 83%  (3.5–5.0s)  transcript collapses, task cards land one by one
+    83%–100%  (5.0–6.0s)  hold, then reset for the next loop
+
+   Playback is gated by .bd-play (toggled in script.js via
+   IntersectionObserver) so it's paused off-screen and starts on scroll-into-view.
+   ===================================================================== */
+.bd-demo {
+  position: relative;
+  display: grid;
+  margin: 2px 0 12px;
+}
+.bd-demo > * { grid-area: 1 / 1; }
+
+/* Paused by default; .bd-play (added when scrolled into view) runs every descendant animation. */
+.bd-demo *, .bd-demo *::before, .bd-demo *::after { animation-play-state: paused; }
+.bd-demo.bd-play *, .bd-demo.bd-play *::before, .bd-demo.bd-play *::after { animation-play-state: running; }
+
+/* ---- Mic stage (idle / tap / listening) ---- */
+.bd-mic-stage {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 0 10px;
+  animation: bd-mic-stage-vis 6s ease infinite;
+}
+@keyframes bd-mic-stage-vis {
+  0%, 34%   { opacity: 1; transform: scale(1); }
+  40%       { opacity: 0; transform: scale(.92); }
+  95%       { opacity: 0; transform: scale(.92); }
+  100%      { opacity: 1; transform: scale(1); }
+}
+
+.bd-mic-btn {
+  position: relative;
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  border: none;
+  background: var(--c-amber);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 18px -6px rgba(212, 160, 64, .55);
+  animation: bd-mic-tap 6s ease-in-out infinite;
+}
+.bd-mic-icon { width: 22px; height: 22px; }
+@keyframes bd-mic-tap {
+  0%, 8%    { transform: scale(1);    background: var(--c-amber); }
+  10%       { transform: scale(.84);  background: var(--c-amber); }
+  14%       { transform: scale(1.08); background: var(--c-amber-deep); }
+  18%, 39%  { transform: scale(1);    background: var(--c-amber-deep); }
+  45%, 100% { transform: scale(1);    background: var(--c-amber); }
+}
+
+.bd-mic-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--c-amber);
+  animation: bd-ring-pulse 1.5s ease-out infinite;
+}
+@keyframes bd-ring-pulse {
+  0%   { transform: scale(1);    opacity: .5; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+/* Eta (η) monogram — small, persistent brand mark on the active mic control. */
+.bd-eta-badge {
+  position: absolute;
+  top: -4px; right: -4px;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1.5px solid var(--c-amber-border);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 11px;
+  color: var(--c-amber-deep);
+  line-height: 1;
+}
+
+.bd-rec-wave {
+  display: flex; align-items: flex-end; gap: 3px;
+  height: 20px; width: 64px;
+  animation: bd-wave-vis 6s ease infinite;
+}
+.bd-rec-wave span {
+  flex: 1; background: var(--c-amber); border-radius: 2px;
+  animation: bd-bar-bounce .7s ease-in-out infinite alternate;
+}
+.bd-rec-wave span:nth-child(1) { height: 5px;  animation-delay: 0s; }
+.bd-rec-wave span:nth-child(2) { height: 12px; animation-delay: .08s; }
+.bd-rec-wave span:nth-child(3) { height: 18px; animation-delay: .16s; }
+.bd-rec-wave span:nth-child(4) { height: 9px;  animation-delay: .24s; }
+.bd-rec-wave span:nth-child(5) { height: 16px; animation-delay: .12s; }
+.bd-rec-wave span:nth-child(6) { height: 7px;  animation-delay: .2s; }
+.bd-rec-wave span:nth-child(7) { height: 13px; animation-delay: .04s; }
+@keyframes bd-bar-bounce { to { height: 20px; } }
+
+.bd-rec-label {
+  font-size: 11px; font-weight: 600; color: var(--text-muted);
+  animation: bd-wave-vis 6s ease infinite;
+}
+@keyframes bd-wave-vis {
+  0%, 15%   { opacity: 0; }
+  19%, 38%  { opacity: 1; }
+  43%, 100% { opacity: 0; }
+}
+
+/* ---- Streaming transcript ---- */
+.bd-transcript {
+  align-self: start;
+  margin: 4px 12px 0;
+  background: #f7f3ee;
+  border-radius: 16px;
+  padding: 12px 14px;
+  animation: bd-transcript-vis 6s ease infinite;
+}
+@keyframes bd-transcript-vis {
+  0%, 16%   { opacity: 0; transform: translateY(4px); }
+  19%, 55%  { opacity: 1; transform: translateY(0); }
+  60%, 100% { opacity: 0; transform: translateY(-4px) scale(.97); }
+}
+.bd-transcript-text { font-size: 12px; line-height: 1.6; color: var(--text); }
+
+.bd-w {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(4px);
+  animation: bd-word-in 6s ease infinite;
+  animation-fill-mode: both;
+}
+@keyframes bd-word-in {
+  0%   { opacity: 0; transform: translateY(4px); }
+  6%   { opacity: 1; transform: translateY(0); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.bd-filler {
+  position: relative;
+  display: inline-block;
+  color: var(--text);
+  animation: bd-filler-fade 6s ease infinite;
+}
+.bd-filler::after {
+  content: '';
+  position: absolute; left: 0; right: 0; top: 52%;
+  height: 1.5px; background: currentColor;
+  transform: scaleX(0); transform-origin: left;
+  animation: bd-strike-line 6s linear infinite;
+}
+@keyframes bd-strike-line {
+  0%, 40%  { transform: scaleX(0); }
+  50%, 100% { transform: scaleX(1); }
+}
+@keyframes bd-filler-fade {
+  0%, 46%   { opacity: 1;   color: var(--text); }
+  56%, 100% { opacity: .32; color: #b6ada5; }
+}
+
+/* ---- Results: divider + task cards ---- */
+.bd-tasks { align-self: start; }
+
+.bd-divider { animation: bd-divider-vis 6s ease infinite; }
+@keyframes bd-divider-vis {
+  0%, 57%   { opacity: 0; transform: translateY(6px); }
+  64%, 82%  { opacity: 1; transform: translateY(0); }
+  90%, 100% { opacity: 0; transform: translateY(-4px); }
+}
+
+.bd-task-card {
+  opacity: 0;
+  transform: translateY(10px) scale(.96);
+  animation: bd-task-in 6s ease-out infinite;
+}
+@keyframes bd-task-in {
+  0%, 58%   { opacity: 0; transform: translateY(10px) scale(.96); }
+  68%, 95%  { opacity: 1; transform: translateY(0) scale(1); }
+  100%      { opacity: 0; transform: translateY(10px) scale(.96); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bd-demo * { animation: none !important; }
+  .bd-mic-stage, .bd-rec-wave, .bd-rec-label, .bd-transcript, .bd-mic-ring { opacity: 0; }
+  .bd-tasks, .bd-divider, .bd-task-card { opacity: 1; transform: none; }
+}
+
 /* Focus Mode screen */
 .focus-task-strip { padding: 10px 16px 4px; }
 .focus-task-label { font-size: 10px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; display: block; margin-bottom: 3px; }

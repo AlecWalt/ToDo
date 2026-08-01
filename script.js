@@ -87,6 +87,17 @@ if (heroWordEl) {
   }, 2400);
 }
 
+// Brain Dump demo — plays only while its phone mockup is on screen (pauses off-screen for perf).
+const bdDemos = document.querySelectorAll('.bd-demo');
+if (bdDemos.length) {
+  const bdObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      entry.target.classList.toggle('bd-play', entry.isIntersecting);
+    });
+  }, { threshold: 0.3 });
+  bdDemos.forEach(el => bdObserver.observe(el));
+}
+
 // Testimonial carousel — duplicate cards so the CSS marquee animation loops seamlessly.
 const testimonialTrack = document.getElementById('testimonialTrack');
 if (testimonialTrack) {
